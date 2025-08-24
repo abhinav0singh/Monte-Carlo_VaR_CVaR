@@ -1,0 +1,64 @@
+:root{
+  --navy: #0b2545;
+  --black: #111111;
+  --white: #ffffff;
+  --muted: #666;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--white);
+  color:var(--black);
+  font-family:Inter, "Segoe UI", Roboto, Arial, sans-serif;
+  margin:0;
+}
+.header{
+  background:linear-gradient(180deg,var(--navy),#062033);
+  color:var(--white);
+  padding:28px 16px;
+  text-align:left;
+}
+.header-inner{max-width:1100px;margin:0 auto}
+.header h1{margin:0;font-size:20px;letter-spacing:0.4px}
+.sub{margin:6px 0 0;color:#d6e6ff;font-size:13px}
+
+.container{max-width:1100px;margin:24px auto;padding:0 16px}
+.card{
+  background:var(--white);
+  border:1px solid #e6e9ef;
+  border-radius:10px;
+  padding:18px;
+  margin-bottom:18px;
+  box-shadow: 0 6px 18px rgba(11,37,69,0.06);
+}
+.inputs .row{display:flex;gap:8px;margin-bottom:8px}
+.inputs input{padding:10px;border-radius:8px;border:1px solid #c9d7ef;flex:1}
+.btn{
+  background:transparent;border:1px solid var(--navy);color:var(--navy);
+  padding:8px 12px;border-radius:8px;cursor:pointer;
+}
+.btn:hover{background:var(--navy);color:var(--white)}
+.btn.primary{background:var(--navy);color:var(--white);border:none}
+.btn.remove{background:#fee; border:1px solid #f2bdbd; color:#a00; padding:0 8px}
+
+.actions{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.status{margin-top:10px}
+
+.muted{color:var(--muted)}
+.small{font-size:13px}
+
+.hidden{display:none}
+
+.metrics{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:12px}
+.metrics .card-small{padding:8px;border-radius:8px;border:1px solid #eef2f8;background:#fbfdff;min-width:160px}
+
+.plots{display:flex;flex-direction:column;gap:12px}
+.plot-row{display:flex;gap:12px}
+.plot-box{border:1px solid #eef2f8;border-radius:8px;padding:8px;background:#fbfdff}
+.plot-box.small{flex:1}
+.plot-box img{display:block;max-width:100%;border-radius:6px}
+
+footer{margin-top:20px;text-align:center;color:var(--muted);padding:10px}
+@media(max-width:800px){
+  .plot-row{flex-direction:column}
+  .inputs .row{flex-direction:column}
+}

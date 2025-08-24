@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Portfolio Risk Analyzer</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <h1>Portfolio Risk Analyzer</h1>
+      <p class="sub">Monte Carlo VaR & CVaR · Real Yahoo Finance (NSE) data</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Enter your portfolio</h2>
+      <p class="muted">Provide ticker (e.g. <code>HDFCBANK.NS</code>) and weight (fraction). We normalize if sum ≠ 1.</p>
+
+      <div id="inputs" class="inputs">
+        <div class="row">
+          <input class="ticker" placeholder="Ticker (e.g., HDFCBANK.NS)"/>
+          <input class="weight" placeholder="Weight (e.g., 0.18)" type="number" step="0.01" />
+          <button class="btn remove" onclick="removeRow(this)">✕</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" onclick="addRow()">+ Add stock</button>
+        <button class="btn primary" onclick="runAnalysis()">Analyze</button>
+        <label class="small">Paths:
+          <select id="npaths">
+            <option value="1000">1k</option>
+            <option value="2500">2.5k</option>
+            <option value="5000" selected>5k</option>
+            <option value="10000">10k</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="status" class="status muted"></div>
+    </section>
+
+    <section id="results" class="card hidden">
+      <h2>Results</h2>
+      <div class="metrics" id="metrics"></div>
+
+      <div class="plots">
+        <div class="plot-box">
+          <h4>Terminal Distribution</h4>
+          <img id="plot-hist" src="" alt="histogram">
+        </div>
+        <div class="plot-box">
+          <h4>Bands vs Realized</h4>
+          <img id="plot-bands" src="" alt="bands">
+        </div>
+        <div class="plot-row">
+          <div class="plot-box small">
+            <h4>Drawdown</h4>
+            <img id="plot-draw" src="" alt="drawdown">
+          </div>
+          <div class="plot-box small">
+            <h4>Correlation (train)</h4>
+            <img id="plot-corr" src="" alt="correlation">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="muted small">Theme: white · black · navy | Built with Flask · yfinance · numpy · matplotlib</footer>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
